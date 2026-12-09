@@ -1,0 +1,11 @@
+.admin-screen { min-height:100vh; background:#1b1e1a; }
+.admin-layout { display:grid; grid-template-columns:220px 1fr; min-height:calc(100vh - 58px); position:relative; z-index:2; }
+.admin-nav { border-right:1px solid #665d48; background:#252822; padding:10px; }
+.admin-nav button { width:100%; margin:3px 0; text-align:left; }
+.admin-main { padding:16px; }
+.admin-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+.admin-card { border:1px solid #625b49; background:#292c26; padding:12px; }
+.admin-card label { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:7px 0; font-size:13px; }
+.admin-card input,.admin-card select { width:120px; background:#171915; color:#eee4c8; border:1px solid #777057; padding:5px; }
+.admin-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.production-admin { display:none!important; }

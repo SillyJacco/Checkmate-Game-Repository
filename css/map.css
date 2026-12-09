@@ -1,0 +1,15 @@
+.map-screen { min-height:100vh; background:linear-gradient(140deg,#252d27,#171a16); }
+.map-wrap { width:min(1180px,calc(100% - 24px)); margin:16px auto; overflow:auto; position:relative; z-index:2; }
+.map-board { width:1000px; height:590px; margin:auto; position:relative; border:10px solid #4c4637; background-color:#7d8064; background-image:linear-gradient(45deg,rgba(42,44,35,.22) 25%,transparent 25%,transparent 75%,rgba(42,44,35,.22) 75%),linear-gradient(45deg,rgba(42,44,35,.22) 25%,transparent 25%,transparent 75%,rgba(42,44,35,.22) 75%); background-size:125px 125px; background-position:0 0,62.5px 62.5px; box-shadow:0 20px 50px #000; }
+.path-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.level-node { position:absolute; width:92px; height:92px; border-radius:50%; border:3px solid #d1bc80; transform:translate(-50%,-50%); background:#4b5142; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 8px 18px rgba(0,0,0,.55); }
+.level-node.available { background:#596d50; }
+.level-node.completed { background:#35573c; border-color:#e1cc7c; }
+.level-node.locked { filter:saturate(.35); opacity:.72; }
+.level-node.boss { width:112px; height:112px; border-color:#c66a55; background:#653a32; }
+.level-node strong { font-size:22px; }
+.level-node span { font-size:11px; max-width:76px; text-align:center; }
+.level-info { position:fixed; z-index:12; right:18px; bottom:18px; width:min(330px,calc(100% - 36px)); padding:14px; }
+.level-info h3 { margin:4px 0; color:#e0ca82; }
+.level-info p { margin:5px 0; color:#c9c2aa; font-size:13px; }
+.level-info .actions { display:flex; gap:8px; margin-top:10px; }
