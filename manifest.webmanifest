@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Checkmate: El último reino",
+  "short_name": "Checkmate",
+  "description": "Un juego de estrategia medieval por turnos inspirado en el ajedrez.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#181b17",
+  "theme_color": "#181b17",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/checkmate-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/checkmate-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

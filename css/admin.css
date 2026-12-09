@@ -9,3 +9,11 @@
 .admin-card input,.admin-card select { width:120px; background:#171915; color:#eee4c8; border:1px solid #777057; padding:5px; }
 .admin-actions { display:flex; flex-wrap:wrap; gap:7px; }
 .production-admin { display:none!important; }
+
+@media (max-width:700px) {
+  .admin-layout { grid-template-columns:1fr; }
+  .admin-nav { display:flex; gap:6px; overflow-x:auto; border-right:0; border-bottom:1px solid #665d48; }
+  .admin-nav button { flex:0 0 auto; width:auto; }
+  .admin-main { padding:10px; }
+  .admin-grid { grid-template-columns:1fr; }
+}

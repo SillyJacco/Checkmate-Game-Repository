@@ -13,3 +13,10 @@
 .level-info h3 { margin:4px 0; color:#e0ca82; }
 .level-info p { margin:5px 0; color:#c9c2aa; font-size:13px; }
 .level-info .actions { display:flex; gap:8px; margin-top:10px; }
+
+@media (max-width:600px) {
+  .map-wrap { width:calc(100% - 16px); margin:8px auto; overflow:auto; }
+  .map-board { margin:0; }
+  .level-info { right:8px; bottom:calc(8px + env(safe-area-inset-bottom)); width:calc(100% - 16px); max-height:48dvh; overflow:auto; }
+  .level-info .actions { flex-wrap:wrap; }
+}

@@ -10,7 +10,7 @@ function toast(message){CM.ui.toast(message)}
 
 function renderSplash(){ CM.ui.screen(`<section class="screen splash"><div class="splash-content"><h1>CHECKMATE</h1><div class="splash-sub">El último reino</div><button class="action-btn primary" data-action="main-menu">Entrar al reino</button></div></section>`); }
 
-function renderMenu(){ CM.ui.screen(`<section class="screen main-menu">${CM.ui.topbar('<button class="icon-btn" data-action="settings" title="Configuración">⚙</button>')}<div class="panel menu-panel"><div class="story-kicker">Comandante del Reino Blanco</div><h1>La guerra por el Gran Tablero</h1><div class="menu-grid"><button class="action-btn primary" data-action="story">Historia</button><button class="action-btn primary" data-action="map">Mapa del reino</button><button class="action-btn" data-action="encyclopedia">Enciclopedia</button><button class="action-btn" data-action="settings">Configuración</button></div></div></section>`); }
+function renderMenu(){ CM.ui.screen(`<section class="screen main-menu">${CM.ui.topbar('<button class="icon-btn" data-action="settings" title="Configuración">⚙</button>')}<div class="panel menu-panel"><div class="story-kicker">Comandante del Reino Blanco</div><h1>La guerra por el Gran Tablero</h1><div class="menu-grid"><button class="action-btn primary" data-action="story">Historia</button><button class="action-btn primary" data-action="map">Mapa del reino</button><button class="action-btn" data-action="encyclopedia">Enciclopedia</button><button class="action-btn" data-action="settings">Configuración</button><button class="action-btn primary" data-install-app hidden>Instalar Checkmate</button></div></div></section>`); updateInstallButton(); }
 
 function renderStory(){ CM.ui.screen(`<section class="screen story">${CM.ui.topbar()}<div class="panel story-box"><div class="story-kicker">Prólogo</div><h1>El tablero quebrado</h1><p>Durante siglos, los reinos compartieron la paz bajo las reglas del Gran Tablero. Ahora, la Reina Negra ha roto el juramento y su ejército avanza desde la Ciudadela.</p><div class="dialogue"><b>Comandante Aldric</b><br>— Reunid las piezas de nuestros ancestros. Cada territorio perdido será recuperado.</div><p>Conduce al Reino Blanco por diez provincias hasta alcanzar el Rey Negro. El destino del tablero depende de tu siguiente movimiento.</p><div class="modal-actions"><button class="action-btn" data-action="main-menu">Volver</button><button class="action-btn primary" data-action="map">Ver el mapa</button></div></div></section>`); }
 
@@ -37,9 +37,19 @@ function renderSettings(){ CM.ui.screen(`<section class="screen main-menu">${CM.
 
 function resetCampaign(){ CM.ui.modal('Reiniciar campaña','<p>Se borrará todo el progreso, niveles y configuraciones modificadas.</p>',`<button class="action-btn" id="cancelReset">Cancelar</button><button class="action-btn danger" id="confirmReset">Borrar progreso</button>`); document.getElementById('cancelReset').onclick=()=>CM.ui.closeModal();document.getElementById('confirmReset').onclick=()=>{CM.progress=CM.storage.reset();CM.ui.closeModal();toast('Campaña reiniciada');renderMenu();}; }
 
+let deferredInstallPrompt=null;
+function updateInstallButton(){document.querySelectorAll('[data-install-app]').forEach(button=>{button.hidden=!deferredInstallPrompt;});}
+async function installGame(){if(!deferredInstallPrompt)return;const prompt=deferredInstallPrompt;deferredInstallPrompt=null;updateInstallButton();await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='dismissed')toast('Puedes instalar Checkmate desde el menú del navegador.');}
+
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;updateInstallButton();});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;updateInstallButton();toast('Checkmate se instaló correctamente.');});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  navigator.serviceWorker.register('./sw.js').catch(error=>console.error('No se pudo registrar el modo sin conexión de Checkmate.',error));
+}
+
 function handleAction(target){ const action=target.dataset.action;if(!action)return;
   if(action==='main-menu'||action==='story'||action==='map'||action==='encyclopedia'||action==='settings'||action==='prepare'||action==='reset'){if(CM.currentGame){CM.currentGame.stop();CM.currentGame=null;}}
   if(action==='main-menu')renderMenu();if(action==='story')renderStory();if(action==='map')renderMap();if(action==='encyclopedia')renderEncyclopedia();if(action==='settings')renderSettings();if(action==='prepare')renderPrepare(Number(target.dataset.level));if(action==='reset')resetCampaign(); }
 
-document.addEventListener('click',e=>{if(CM.audio)CM.audio.unlock();const target=e.target.closest('[data-action]');if(target){if(CM.audio)CM.audio.effect('button');handleAction(target);}const close=e.target.closest('[data-close-level]');if(close)document.getElementById('levelInfo').style.display='none';});
+document.addEventListener('click',e=>{if(CM.audio)CM.audio.unlock();const install=e.target.closest('[data-install-app]');if(install){installGame().catch(error=>{console.error('No se pudo instalar Checkmate.',error);toast('No se pudo completar la instalación.');});return;}const target=e.target.closest('[data-action]');if(target){if(CM.audio)CM.audio.effect('button');handleAction(target);}const close=e.target.closest('[data-close-level]');if(close)document.getElementById('levelInfo').style.display='none';});
 renderSplash();

@@ -85,3 +85,47 @@
 .army-card.locked { opacity:.55; }
 .army-summary { position:sticky; top:10px; align-self:start; }
 
+@media (max-width:700px) {
+  .battle-screen { min-height:100vh; min-height:100dvh; overflow:hidden; }
+  .battle-hud { height:auto; min-height:104px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:5px 8px; padding:7px 9px; }
+  .battle-hud > div:first-child { grid-column:1; grid-row:1; font-size:13px; }
+  .battle-hud > div:first-child small { display:block; font-size:10px; }
+  .turn-status { grid-column:2; grid-row:1; border:0; font-size:12px; }
+  .turn-status span { font-size:10px; }
+  .resource { grid-column:1; grid-row:2; text-align:left; font-size:12px; }
+  .resource strong { font-size:19px; }
+  .battle-actions { grid-column:2; grid-row:2; gap:5px; }
+  .battle-actions .action-btn { flex:1; min-width:0; padding:6px; font-size:10px; line-height:1.15; }
+  .battle-actions .icon-btn { flex:0 0 42px; }
+  .board-shell { height:calc(100vh - 264px); height:calc(100dvh - 264px); min-height:190px; overflow-x:auto; overflow-y:hidden; padding:8px 0 14px; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; }
+  .board { margin:0 auto; }
+  .deployment { position:fixed; left:0; bottom:0; transform:none; width:100%; height:142px; padding:7px 8px calc(7px + env(safe-area-inset-bottom)); gap:6px; justify-content:stretch; align-items:center; }
+  .card-hand { min-width:0; height:116px; min-height:0; flex:1; overflow-x:auto; overflow-y:hidden; align-items:center; padding:2px; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; }
+  .game-card, .empty-hand { flex:0 0 88px; width:88px; height:116px; padding:5px; }
+  .game-card.selected { transform:translateY(-3px); }
+  .game-card-art { height:32px; font-size:27px; }
+  .game-card h3 { margin:3px 0 2px; font-size:11px; }
+  .game-card p { height:22px; margin:2px 0; font-size:8px; }
+  .game-card small { font-size:8px; }
+  .game-card > strong { right:4px; bottom:4px; font-size:9px; }
+  .discard-card { left:3px; bottom:2px; width:44px; height:19px; font-size:8px; }
+  .deployment #shuffleCards { flex:0 0 76px; min-height:44px; padding:5px; font-size:10px; }
+  .discard-all { min-height:38px; }
+  .battle-message { position:fixed; bottom:calc(150px + env(safe-area-inset-bottom)); max-width:calc(100% - 16px); font-size:12px; }
+  .piece-controls { position:fixed; right:8px; bottom:calc(190px + env(safe-area-inset-bottom)); max-width:calc(100% - 16px); }
+  .prepare { width:calc(100% - 16px); margin:8px auto; padding:10px; }
+  .prepare-layout { grid-template-columns:1fr; }
+  .army-list { grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); }
+  .army-summary { position:static; padding:10px; }
+}
+
+@media (max-width:380px) {
+  .board-shell { height:calc(100vh - 240px); height:calc(100dvh - 240px); }
+  .battle-hud { min-height:98px; }
+  .deployment { height:132px; }
+  .game-card, .empty-hand { flex-basis:80px; width:80px; }
+  .deployment #shuffleCards { flex-basis:68px; font-size:9px; }
+  .battle-message { bottom:calc(140px + env(safe-area-inset-bottom)); }
+  .piece-controls { bottom:calc(180px + env(safe-area-inset-bottom)); }
+}
+

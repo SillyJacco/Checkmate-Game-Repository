@@ -23,6 +23,7 @@ CM.Game = class {
     this.cardDeployPending=[];
     this.nextDeployId=1;
     this.shuffleAnimating=false;
+    this.enemyResources=5;
     this.turn = 'player';
     this.busy = false;
     this.ended = false;
@@ -109,7 +110,6 @@ CM.Game = class {
 
     if(this.levelIndex===10){
       this.addPiece('queen',false,14,2,this.template('queen'));
-      this.addPiece('king',false,15,5,this.template('king'));
     }else if(this.level.boss){
       const id=['rook','bishop','bandit','dragon','queen'].includes(this.level.boss)?this.level.boss:'rook';
       const bossPositions=[{row:4,col:14},{row:2,col:15},{row:6,col:13}];
@@ -478,6 +478,7 @@ CM.Game = class {
     if (index >= 0) list.splice(index, 1);
     if (!piece.player && piece.id === 'queen') { this.queenDefeated = true; }
     if (!piece.player && piece.id === 'king') { this.kingDefeated = true; }
+    if (!piece.player && piece.id === 'queen') this.checkBossPhase();
     this.updateHud();
   }
 

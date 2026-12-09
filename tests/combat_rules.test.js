@@ -15,7 +15,12 @@ const CM = {
 };
 CM.storage = { load: () => CM.progress, save: () => {} };
 
-const context = { window: CM, CM, console, setTimeout, clearTimeout, Promise, Map, Set };
+const documentMock = {
+  getElementById: () => null,
+  querySelector: () => null,
+  querySelectorAll: () => [],
+};
+const context = { window: CM, CM, document: documentMock, console, setTimeout, clearTimeout, Promise, Map, Set };
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('js/data.js', 'utf8'), context);
 vm.runInContext(fs.readFileSync('js/game.js', 'utf8'), context);
@@ -301,6 +306,20 @@ function key(p) { return `${p.col}:${p.row}`; }
   assert(g.formatRefuerzos(4)==='4');
   g.refuerzos=2.5;
   assert(g.refuerzos<3);
+}
+
+{
+  const g=game();
+  assert(g.enemyResources===5);
+  g.levelIndex=10;
+  g.queenAlive=true;
+  g.kingAlive=false;
+  const queen=piece('queen',false,14,2);
+  g.enemies=[queen];
+  g.removePiece(queen);
+  assert(g.queenDefeated===true);
+  assert(g.kingAlive===true);
+  assert(g.enemies.some(enemy=>enemy.id==='king'));
 }
 
 console.log('combat_rules.test.js: all assertions passed');
